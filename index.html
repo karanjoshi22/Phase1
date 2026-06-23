@@ -29,7 +29,7 @@
       width: 80px;
       height: 80px;
       border-radius: 50%;
-      background: #eee; 
+      background: #eee;
     }
     .btn {
       display: inline-block;
@@ -48,8 +48,8 @@
 
     <script>
       async function loadUsers() {
-        const res = await fetch('https://dummyjson.com/users')
-        const data = await res.json(); 
+        const res = await fetch("https://dummyjson.com/users");
+        const data = await res.json();
 
         const html = data.users
           .map((user) => {
@@ -57,7 +57,10 @@
               <div class="card">
                 <img src="${user.image}" class="avatar">
                 <h3>${user.firstName}</h3>
-                <a href="#" class="btn">View Profile</a>
+                <h3>${user.lastName}</h3>
+                <h3>${user.phone}</h3>
+                <h3>${user.role}</h3>
+                <h3>${user.university}</h3>
               </div>
             `;
           })
