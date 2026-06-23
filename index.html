@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f0f2f5;
+      text-align: center;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 200px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #eee; 
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 12px;
+      background: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+  </style>
+  <body>
+    <h1>React Js course</h1>
+    <div class="grid" id="container">Loading...</div>
+
+    <script>
+      async function loadUsers() {
+        const res = await fetch('https://dummyjson.com/users')
+        const data = await res.json(); 
+
+        const html = data.users
+          .map((user) => {
+            return `
+              <div class="card">
+                <img src="${user.image}" class="avatar">
+                <h3>${user.firstName}</h3>
+                <a href="#" class="btn">View Profile</a>
+              </div>
+            `;
+          })
+          .join("");
+        container.innerHTML = html;
+      }
+      loadUsers();
+    </script>
+  </body>
+</html>
